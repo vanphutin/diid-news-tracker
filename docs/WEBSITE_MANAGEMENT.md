@@ -12,3 +12,5 @@ Built-in support for VnExpress, Dân Trí, and Tuổi Trẻ is packaged with the
 User-defined configurations can be edited, disabled, enabled, or deleted. Delete offers permission revocation and never deletes server reading history. Configuration accepts CSS selectors only and never executable JavaScript.
 
 AI-assisted authoring is intentionally not part of this workflow yet; it belongs to M8 and must converge on the same test, preview, and explicit enablement gate.
+
+M11 presents manual and AI authoring as a guided four-stage UI with inline examples, friendly errors, busy states and a permanently visible save gate. Successful extraction (`>= 0.75`) is necessary but not sufficient: every sample also needs deterministic article likelihood `>= 0.50`, based on safe signals such as Article/NewsArticle JSON-LD, OpenGraph article type, published date, author metadata, paragraph structure and substantial text.
