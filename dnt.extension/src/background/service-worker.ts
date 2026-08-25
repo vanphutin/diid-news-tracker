@@ -10,6 +10,7 @@ import { runtimeMessageSchema } from './runtime-message.schema.js';
 
 const eventStore = new IndexedDbEventStore();
 const delivery = new DurableDelivery(eventStore, sendEventBatch);
+let lastEventType: string | null = null;
 const corePromise = getOrCreateInstallationId(chromeInstallationStorage, () =>
   crypto.randomUUID(),
 ).then(
@@ -19,6 +20,7 @@ const corePromise = getOrCreateInstallationId(chromeInstallationStorage, () =>
       idleTimeoutMs: 30_000,
       createId: () => crypto.randomUUID(),
       emit: (event) => {
+        lastEventType = event.eventType;
         void delivery.enqueue(event).then(() => delivery.flush());
       },
     }),
@@ -51,9 +53,10 @@ chrome.runtime.onMessage.addListener((raw: unknown, sender, sendResponse) => {
     void Promise.all([corePromise, eventStore.count()]).then(([, queuedEvents]) =>
       sendResponse({
         installationReady: true,
-        bufferedEvents: queuedEvents,
-        lastEventType: null,
+        queuedEvents,
+        lastEventType,
         transport: 'IndexedDB durable queue',
+        dashboardUrl: 'http://localhost:5173',
       }),
     );
     return true;

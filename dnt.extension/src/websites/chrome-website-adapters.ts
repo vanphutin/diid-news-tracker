@@ -114,17 +114,55 @@ function extractPreview(
   contentSelector: string,
   sampleUrl: string,
 ): WebsitePreview {
+  const titleElement = document.querySelector(titleSelector);
   const title =
-    document.querySelector(titleSelector)?.textContent?.replace(/\s+/gu, ' ').trim() ?? '';
-  const content =
-    document.querySelector(contentSelector)?.textContent?.replace(/\s+/gu, ' ').trim() ?? '';
+    (titleElement instanceof HTMLMetaElement ? titleElement.content : titleElement?.textContent)
+      ?.replace(/\s+/gu, ' ')
+      .trim() ?? '';
+  const contentElement = document.querySelector(contentSelector);
+  const content = contentElement?.textContent?.replace(/\s+/gu, ' ').trim() ?? '';
   const wordCount = content ? content.split(/\s+/u).length : 0;
+  const signals: string[] = [];
+  let articleLikelihood = 0;
+  const jsonLd = [...document.querySelectorAll('script[type="application/ld+json"]')].some((item) =>
+    /"@type"\s*:\s*"(?:NewsArticle|Article|ReportageNewsArticle)"/iu.test(item.textContent ?? ''),
+  );
+  if (jsonLd) {
+    signals.push('Article JSON-LD');
+    articleLikelihood += 0.45;
+  }
+  if (document.querySelector('meta[property="og:type"][content="article"]')) {
+    signals.push('OpenGraph article');
+    articleLikelihood += 0.2;
+  }
+  if (
+    document.querySelector(
+      'time[datetime], meta[property="article:published_time"], [itemprop="datePublished"]',
+    )
+  ) {
+    signals.push('Published date');
+    articleLikelihood += 0.15;
+  }
+  if (document.querySelector('[rel="author"], [itemprop="author"], meta[name="author"]')) {
+    signals.push('Author metadata');
+    articleLikelihood += 0.1;
+  }
+  if ((contentElement?.querySelectorAll('p').length ?? 0) >= 3) {
+    signals.push('Paragraph structure');
+    articleLikelihood += 0.15;
+  }
+  if (wordCount >= 150) {
+    signals.push('Substantial content');
+    articleLikelihood += 0.1;
+  }
   return {
     sampleUrl,
     title,
     contentSample: content.slice(0, 500),
     wordCount,
     confidence: title && content.length >= 80 ? 0.9 : 0.25,
+    articleLikelihood: Math.min(1, articleLikelihood),
+    articleSignals: signals,
   };
 }
 
