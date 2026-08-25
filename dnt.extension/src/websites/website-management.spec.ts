@@ -31,7 +31,7 @@ class MemoryStore implements WebsiteConfigStore {
   }
 }
 
-function harness(confidence = 0.9) {
+function harness(confidence = 0.9, articleLikelihood = 0.9) {
   const store = new MemoryStore();
   let requested = 0;
   let registered = 0;
@@ -55,6 +55,8 @@ function harness(confidence = 0.9) {
         contentSample: 'Preview content',
         wordCount: 120,
         confidence,
+        articleLikelihood,
+        articleSignals: ['Article JSON-LD', 'Published date'],
       },
     ],
   };
@@ -88,6 +90,13 @@ describe('manual website management seam', () => {
     const { service } = harness(0.74);
     const tested = await service.testDraft(draft);
     expect(tested.status).toBe('TEST_FAILED');
+    await expect(service.saveAndEnable(tested)).rejects.toThrow('CONFIG_NOT_READY');
+  });
+
+  it('rejects long extracted content without deterministic article evidence', async () => {
+    const { service } = harness(0.9, 0.3);
+    const tested = await service.testDraft(draft);
+    expect(tested).toMatchObject({ status: 'TEST_FAILED', confidence: 0.9 });
     await expect(service.saveAndEnable(tested)).rejects.toThrow('CONFIG_NOT_READY');
   });
 

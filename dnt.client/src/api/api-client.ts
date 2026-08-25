@@ -1,6 +1,7 @@
 import {
   analyticsSchema,
   articlePageSchema,
+  articleDetailSchema,
   installationsSchema,
   sessionDetailSchema,
   sessionPageSchema,
@@ -12,14 +13,25 @@ async function get(path: string): Promise<unknown> {
   if (!response.ok) throw new Error(`API request failed (${response.status})`);
   return (await response.json()) as unknown;
 }
-const installationQuery = (id?: string) => (id ? `installationId=${encodeURIComponent(id)}` : '');
+const queryString = (values: Record<string, string | undefined>) => {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(values)) if (value) params.set(key, value);
+  return params.toString();
+};
 export const api = {
   installations: async () => installationsSchema.parse(await get('/installations')),
-  sessions: async (installationId?: string) =>
-    sessionPageSchema.parse(await get(`/sessions?${installationQuery(installationId)}`)),
+  sessions: async (params: {
+    installationId?: string;
+    status?: string;
+    cursor?: string;
+    q?: string;
+    from?: string;
+    to?: string;
+  }) => sessionPageSchema.parse(await get(`/sessions?${queryString(params)}`)),
   session: async (id: string) => sessionDetailSchema.parse(await get(`/sessions/${id}`)),
-  articles: async (installationId?: string) =>
-    articlePageSchema.parse(await get(`/articles?${installationQuery(installationId)}`)),
+  articles: async (params: { installationId?: string; cursor?: string; q?: string }) =>
+    articlePageSchema.parse(await get(`/articles?${queryString(params)}`)),
+  article: async (id: string) => articleDetailSchema.parse(await get(`/articles/${id}`)),
   analytics: async (installationId?: string) =>
-    analyticsSchema.parse(await get(`/analytics/overview?${installationQuery(installationId)}`)),
+    analyticsSchema.parse(await get(`/analytics/overview?${queryString({ installationId })}`)),
 };

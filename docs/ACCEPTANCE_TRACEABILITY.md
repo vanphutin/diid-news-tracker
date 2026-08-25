@@ -28,3 +28,9 @@ pnpm package:extension
 ```
 
 See `HARDENING_EVIDENCE.md` for the seven real-world scenarios from question 5 and documented limitations.
+
+## M11 UX and validation evidence
+
+- Dashboard exposes searchable/filterable cursor pages, article/session details and contextual event timelines; browser smoke covers desktop data views and a 390px viewport without horizontal document overflow.
+- Extension popup reports backend/queue/last-event diagnostics and links to dashboard/options.
+- Website onboarding distinguishes AI proposal, extraction confidence and deterministic article likelihood; a regression test rejects long non-article content without article evidence.

@@ -12,10 +12,10 @@ Hệ thống full-stack local-first thu thập, lưu trữ và phân tích hoạ
 - IndexedDB persist-before-send, offline retry và khôi phục qua service-worker restart.
 - NestJS API, PostgreSQL/Prisma, append-only event log và session projection.
 - Reconciliation cho session thiếu `PAGE_LEAVE` khi Chrome đóng đột ngột.
-- React dashboard realtime: overview, analytics, installations, sessions, articles và event timeline.
+- React dashboard realtime: responsive overview, analytics, installations, searchable/filterable cursor-paginated sessions/articles, detail panels và contextual event timeline.
 - SSE/RxJS notification; REST/PostgreSQL vẫn là nguồn dữ liệu authoritative.
 - AI article enrichment bất đồng bộ: summary 3-5 câu, category và confidence.
-- Thêm website bằng hai con đường: Manual hoặc Analyze with AI; cả hai bắt buộc test, preview và `Save & Enable`.
+- Thêm website bằng hai con đường: Manual hoặc Analyze with AI; guided flow bắt buộc test, preview, deterministic article-likelihood evidence và `Save & Enable`.
 - ZIP extension build artifact; không publish Chrome Web Store.
 
 ## Kiến trúc
@@ -104,7 +104,7 @@ OPENAI_MODEL=gpt-5-mini
 
 ## Thêm website mới
 
-Options Page có đúng hai đường: **Manual configuration** hoặc **Analyze with AI**. Cả hai phải có optional host permission, test 1-3 sample URLs, confidence tối thiểu `0.75`, xem preview và bấm `Save & Enable`. AI không thể cấp permission, chạy code sinh ra, lưu hoặc tự enable website.
+Options Page có đúng hai đường: **Manual configuration** hoặc **Analyze with AI**. Cả hai phải có optional host permission, test 1-3 sample URLs, extraction confidence tối thiểu `0.75`, article likelihood tối thiểu `0.50`, xem preview và bấm `Save & Enable`. Article likelihood dùng metadata/structure deterministic; AI confidence một mình không thể enable website. AI không thể cấp permission, chạy code sinh ra, lưu hoặc tự enable website.
 
 ## Dữ liệu demo không riêng tư
 
@@ -122,7 +122,7 @@ Lệnh tạo một installation/session giả với chuỗi event đầy đủ, 
 pnpm check
 ```
 
-Lệnh chạy format check, ESLint, typecheck, 56 test bắt buộc và ba production builds. Ba live-adapter test là opt-in:
+Lệnh chạy format check, ESLint, typecheck, 57 test bắt buộc và ba production builds. Ba live-adapter test là opt-in:
 
 ```powershell
 $env:RUN_LIVE_ADAPTER_TESTS='true'

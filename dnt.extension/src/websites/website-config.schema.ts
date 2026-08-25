@@ -28,6 +28,8 @@ export const websiteConfigSchema = websiteDraftSchema.extend({
       contentSample: z.string(),
       wordCount: z.number().int().nonnegative(),
       confidence: z.number().min(0).max(1),
+      articleLikelihood: z.number().min(0).max(1).optional(),
+      articleSignals: z.array(z.string().max(80)).max(10).optional(),
     }),
   ),
 });
