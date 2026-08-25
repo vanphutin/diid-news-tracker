@@ -116,6 +116,16 @@ pnpm demo:seed
 
 Lệnh tạo một installation/session giả với chuỗi event đầy đủ, không dùng lịch sử duyệt thật.
 
+## Slide quay video demo
+
+Bộ slide HTML/CSS/JS độc lập nằm tại `presentation/index.html`. Slide bám các câu 1-5, kiến trúc, AI value-add, quyết định kỹ thuật, kiểm định, hạn chế và kết thúc bằng live-demo runbook.
+
+```powershell
+pnpm exec vite presentation --host 127.0.0.1
+```
+
+Điều khiển bằng phím mũi tên; nhấn `F` để fullscreen, `O` để mở slide overview và `N` để xem speaker notes. Xem hướng dẫn chi tiết tại `presentation/README.md`.
+
 ## Test và kiểm định
 
 ```powershell
