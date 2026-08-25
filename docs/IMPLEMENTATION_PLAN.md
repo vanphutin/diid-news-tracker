@@ -7,13 +7,13 @@ This file controls implementation order and progress. `PROJECT_CONTRACT.md` cont
 ## 2. Current execution state
 
 ```text
-Approved budget: 58 hours
-Current milestone: M11 - UX and Data Presentation Upgrade
-Current status: AWAITING_REVIEW
+Approved budget: 62 hours
+Current milestone: M12 - HTML Demo Presentation
+Current status: COMPLETED
 Next eligible milestone: none
 ```
 
-M11 implementation and exit-gate verification are complete. It is paused at the review gate and requires explicit user acceptance before being marked completed.
+M11 and M12 were accepted by the user on 2026-08-25. No further milestone is authorized.
 
 ## 3. Mandatory state machine
 
@@ -44,22 +44,23 @@ Blocked work remains `IN_PROGRESS` with a documented blocker unless the user cha
 9. A failing mandatory check blocks the exit gate; do not describe the milestone as complete.
 10. Do not automatically enter the next milestone after an exit gate passes.
 
-## 5. Milestone schedule (58 hours)
+## 5. Milestone schedule (62 hours)
 
-| ID  | Milestone                               | Timebox | Status          |
-| --- | --------------------------------------- | ------: | --------------- |
-| M1  | Workspace Foundation                    |      4h | COMPLETED       |
-| M2  | Server Event Core                       |      8h | COMPLETED       |
-| M3  | Extension Tracking Core                 |      8h | COMPLETED       |
-| M4  | Three Built-in Website Adapters         |      6h | COMPLETED       |
-| M5  | Durable Delivery and Website Management |      5h | COMPLETED       |
-| M6  | Dashboard and Realtime                  |      6h | COMPLETED       |
-| M7  | Article AI Enrichment                   |      3h | COMPLETED       |
-| M8  | AI-assisted Website Onboarding          |      4h | COMPLETED       |
-| M9  | Hardening and End-to-end Verification   |      4h | COMPLETED       |
-| M10 | Packaging, Documentation, and Demo      |      2h | COMPLETED       |
-| M11 | UX and Data Presentation Upgrade        |      8h | AWAITING_REVIEW |
-|     | **Total**                               | **58h** |                 |
+| ID  | Milestone                               | Timebox | Status    |
+| --- | --------------------------------------- | ------: | --------- |
+| M1  | Workspace Foundation                    |      4h | COMPLETED |
+| M2  | Server Event Core                       |      8h | COMPLETED |
+| M3  | Extension Tracking Core                 |      8h | COMPLETED |
+| M4  | Three Built-in Website Adapters         |      6h | COMPLETED |
+| M5  | Durable Delivery and Website Management |      5h | COMPLETED |
+| M6  | Dashboard and Realtime                  |      6h | COMPLETED |
+| M7  | Article AI Enrichment                   |      3h | COMPLETED |
+| M8  | AI-assisted Website Onboarding          |      4h | COMPLETED |
+| M9  | Hardening and End-to-end Verification   |      4h | COMPLETED |
+| M10 | Packaging, Documentation, and Demo      |      2h | COMPLETED |
+| M11 | UX and Data Presentation Upgrade        |      8h | COMPLETED |
+| M12 | HTML Demo Presentation                  |      4h | COMPLETED |
+|     | **Total**                               | **62h** |           |
 
 ## M1 - Workspace Foundation (4h)
 
@@ -240,6 +241,22 @@ Blocked work remains `IN_PROGRESS` with a documented blocker unless the user cha
 - Popup offers dashboard/options navigation and reports queue/connection diagnostics accurately.
 - Full mandatory quality gate and browser smoke pass.
 
+## M12 - HTML Demo Presentation (4h)
+
+### Scope
+
+- Create a standalone Vietnamese HTML/CSS/JS slide deck aligned with assignment questions 1-5 and the delivered AI value-add.
+- Explain the solution, architecture, event/session model, active-duration calculation, realtime flow, resilience scenarios, completed scope, and honest limitations.
+- Provide keyboard/click navigation, progress, slide overview, fullscreen support, speaker cues, and responsive 16:9 presentation rendering.
+- End with a concise live-demo runbook covering Chrome/Edge installation, tracking, analytics, timeline, AI enrichment, and manual/AI website onboarding.
+
+### Exit gate
+
+- Slide claims trace to repository documentation or implemented behavior and do not claim questions 8-9.
+- Deck runs without external dependencies and works at desktop presentation and mobile viewport sizes.
+- Keyboard navigation, overview navigation, fullscreen action, progress indicator, and print layout are verified.
+- Final slides provide an executable demo sequence and fallback guidance for local-service failure.
+
 ## 6. Decision log
 
 | Date       | Decision                                                                                              | Approval      |
@@ -251,6 +268,7 @@ Blocked work remains `IN_PROGRESS` with a documented blocker unless the user cha
 | 2026-08-24 | Budget increased to 50 hours                                                                          | User approved |
 | 2026-08-24 | Manual and AI-assisted website onboarding with human approval                                         | User approved |
 | 2026-08-25 | Add M11 UX/data presentation/article-likelihood maintenance scope and increase total plan to 58 hours | User approved |
+| 2026-08-25 | Accept M11 and add a 4-hour M12 standalone HTML demo-presentation deliverable                         | User approved |
 
 ## 7. Progress log
 
@@ -266,4 +284,5 @@ Blocked work remains `IN_PROGRESS` with a documented blocker unless the user cha
 | M8        | 2026-08-24 | 2026-08-24       | 2026-08-24 | Migration/API failure smoke; privacy/retry/gates tested; 53 tests pass, all builds pass                               |
 | M9        | 2026-08-24 | 2026-08-24       | 2026-08-24 | Seven scenarios + browser/API/DB smoke; 56 tests pass, 3 live skipped; all builds pass                                |
 | M10       | 2026-08-24 | 2026-08-24       | 2026-08-24 | Frozen install, migrations, 56 tests and builds pass; ZIP/privacy audit, demo seed, README, traceability complete     |
-| M11       | 2026-08-25 | 2026-08-25       | -          | 57 tests and all checks/builds pass; desktop/mobile browser smoke, article-likelihood regression and UX docs complete |
+| M11       | 2026-08-25 | 2026-08-25       | 2026-08-25 | 57 tests and all checks/builds pass; desktop/mobile browser smoke, article-likelihood regression and UX docs complete |
+| M12       | 2026-08-25 | 2026-08-25       | 2026-08-25 | 16-slide standalone deck; desktop/mobile overflow, navigation, overview, notes and console smoke pass                 |

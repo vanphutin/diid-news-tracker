@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <title>DiiD News Tracker - Demo Presentation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="chrome" aria-label="Presentation controls">
+      <a class="brand" href="#1" aria-label="Go to first slide">
+        <span class="brand-mark">D</span>
+        <span>DiiD News Tracker</span>
+      </a>
+      <div class="chapter" id="chapter">Mở đầu</div>
+      <div class="actions">
+        <button id="notesButton" type="button" title="Speaker notes (N)">Notes</button>
+        <button id="overviewButton" type="button" title="Slide overview (O)">Overview</button>
+        <button id="fullscreenButton" type="button" title="Fullscreen (F)">Fullscreen</button>
+      </div>
+    </header>
+
+    <main id="deck" aria-live="polite">
+      <section class="slide cover active" data-chapter="Mở đầu" data-title="DiiD News Tracker">
+        <div class="eyebrow"><span class="dot"></span> Full-stack Questions 1-5 + AI value-add</div>
+        <div class="cover-grid">
+          <div>
+            <h1>Đọc báo.<br /><span>Đo đúng tín hiệu.</span><br />Hiểu bằng dữ liệu.</h1>
+            <p class="lead">
+              Chrome Extension thu thập hoạt động đọc, Central Server xử lý event, Dashboard phân
+              tích realtime và OpenAI làm giàu nội dung.
+            </p>
+            <div class="pill-row">
+              <span>Manifest V3</span><span>NestJS</span><span>PostgreSQL</span><span>React</span
+              ><span>OpenAI</span>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="System flow illustration">
+            <div class="orbit orbit-a"></div>
+            <div class="orbit orbit-b"></div>
+            <div class="hero-core">
+              <span class="icon">◉</span><strong>Reading<br />Analytics</strong>
+            </div>
+            <div class="satellite sat-a">EXT</div>
+            <div class="satellite sat-b">API</div>
+            <div class="satellite sat-c">AI</div>
+          </div>
+        </div>
+        <footer><span>Intern Full-stack Submission</span><span>2026</span></footer>
+        <aside class="speaker-note">
+          Mở đầu trong 20-30 giây. Nêu rõ phạm vi làm câu 1-5; AI là phần cộng thêm. Không nói đã
+          làm câu 8-9.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="Bài toán" data-title="Từ yêu cầu đến sản phẩm">
+        <div class="slide-head">
+          <span class="kicker">01 / Bài toán</span>
+          <h2>Từ yêu cầu đề bài đến một luồng dữ liệu hoàn chỉnh</h2>
+        </div>
+        <div class="journey">
+          <article>
+            <div class="step-icon">01</div>
+            <h3>Collect</h3>
+            <p>URL, domain, title, content và tín hiệu attention từ trình duyệt.</p>
+          </article>
+          <div class="flow-arrow">→</div>
+          <article>
+            <div class="step-icon">02</div>
+            <h3>Persist</h3>
+            <p>Event append-only, session projection và durable offline queue.</p>
+          </article>
+          <div class="flow-arrow">→</div>
+          <article>
+            <div class="step-icon">03</div>
+            <h3>Analyze</h3>
+            <p>Dashboard realtime, thời gian active và timeline có thể giải thích.</p>
+          </article>
+          <div class="flow-arrow">→</div>
+          <article>
+            <div class="step-icon">04</div>
+            <h3>Enrich</h3>
+            <p>AI tóm tắt, phân loại và hỗ trợ thêm website mới.</p>
+          </article>
+        </div>
+        <div class="scope-strip">
+          <strong>Phạm vi đã hoàn thành</strong><span>Câu 1</span><span>Câu 2</span
+          ><span>Câu 3</span><span>Câu 4</span><span>Câu 5</span><span class="accent">AI 6-7</span>
+        </div>
+        <aside class="speaker-note">
+          Đây là bản đồ video: thu thập - lưu - phân tích - AI. Nhấn mạnh hệ thống chạy end-to-end,
+          không phải các màn hình rời rạc.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="Architecture" data-title="System architecture">
+        <div class="slide-head">
+          <span class="kicker">02 / Architecture</span>
+          <h2>Ba runtime, một nguồn dữ liệu có thẩm quyền</h2>
+        </div>
+        <div class="architecture">
+          <div class="arch-card extension">
+            <div class="arch-icon">⬡</div>
+            <h3>Browser Extension</h3>
+            <span>Manifest V3</span>
+            <ul>
+              <li>Extraction adapters</li>
+              <li>Attention state machine</li>
+              <li>IndexedDB queue</li>
+            </ul>
+          </div>
+          <div class="arch-link"><span>REST events</span><b>→</b><small>retry-safe</small></div>
+          <div class="arch-card server">
+            <div class="arch-icon">▣</div>
+            <h3>Central Server</h3>
+            <span>NestJS + Prisma</span>
+            <ul>
+              <li>Validate + project</li>
+              <li>REST + SSE</li>
+              <li>AI worker</li>
+            </ul>
+          </div>
+          <div class="arch-stack">
+            <div class="mini-card"><b>PostgreSQL</b><small>authoritative state</small></div>
+            <div class="mini-card"><b>OpenAI</b><small>server-side only</small></div>
+          </div>
+          <div class="arch-link reverse">
+            <span>SSE notify</span><b>→</b><small>REST refetch</small>
+          </div>
+          <div class="arch-card client">
+            <div class="arch-icon">◫</div>
+            <h3>Web Dashboard</h3>
+            <span>React + Vite</span>
+            <ul>
+              <li>TanStack Query</li>
+              <li>Recharts analytics</li>
+              <li>Explainable timeline</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <b>Nguyên tắc:</b> PostgreSQL và REST là authoritative; SSE chỉ báo có thay đổi để client
+          refetch.
+        </div>
+        <aside class="speaker-note">
+          Đi từ trái sang phải. Extension không biết database/OpenAI. Server sở hữu persistence và
+          secrets. Dashboard không tính lại duration từ SSE.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="Tracking" data-title="Active reading time">
+        <div class="slide-head">
+          <span class="kicker">03 / Câu 1</span>
+          <h2>Thời gian đọc ≠ thời gian tab được mở</h2>
+        </div>
+        <div class="attention-grid">
+          <div class="formula-card">
+            <p class="overline">ACTIVE ATTENTION</p>
+            <div class="formula">
+              <span>Tab active</span><b>∧</b><span>Page visible</span><b>∧</b
+              ><span>Window focused</span><b>∧</b><span>Not idle</span>
+            </div>
+            <div class="equals">= <strong>PAGE_ACTIVE</strong></div>
+          </div>
+          <div class="timeline-visual">
+            <div class="time-labels">
+              <span>00:00</span><span>00:20</span><span>01:10</span><span>01:35</span
+              ><span>02:00</span>
+            </div>
+            <div class="track">
+              <i class="active-segment one"></i><i class="inactive-segment"></i
+              ><i class="active-segment two"></i>
+            </div>
+            <div class="segment-labels">
+              <span>ACTIVE 20s</span><span>INACTIVE 50s</span><span>ACTIVE 25s</span>
+            </div>
+            <div class="duration-result">
+              <span>Total active time</span><strong>45s</strong><small>không phải 2 phút</small>
+            </div>
+          </div>
+        </div>
+        <p class="footnote">
+          Đây là heuristic có thể giải thích, không tuyên bố đo chính xác sự chú ý của con người.
+        </p>
+        <aside class="speaker-note">
+          Dùng ví dụ 2 phút mở tab nhưng chỉ 45 giây active. Nêu các nguồn tín hiệu: tabs API,
+          visibility, window focus, interaction/idle, heartbeat.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="Event model" data-title="Events and sessions">
+        <div class="slide-head">
+          <span class="kicker">04 / Câu 2</span>
+          <h2>Event append-only, session có thể tái dựng</h2>
+        </div>
+        <div class="event-stage">
+          <div class="event-line">
+            <div class="event enter">
+              <span>1</span><b>PAGE_ENTER</b><small>new document</small>
+            </div>
+            <div class="connector"></div>
+            <div class="event active-event">
+              <span>2</span><b>PAGE_ACTIVE</b><small>attention on</small>
+            </div>
+            <div class="connector"></div>
+            <div class="event inactive">
+              <span>3</span><b>PAGE_INACTIVE</b><small>switch / idle</small>
+            </div>
+            <div class="connector"></div>
+            <div class="event leave">
+              <span>4</span><b>PAGE_LEAVE</b><small>close / navigate</small>
+            </div>
+          </div>
+          <div class="identity-grid">
+            <article>
+              <span>event_id</span><strong>Globally unique</strong>
+              <p>Idempotency key; gửi lại không tính trùng.</p>
+            </article>
+            <article>
+              <span>session_id</span><strong>Per tab/document</strong>
+              <p>Hai tab cùng URL vẫn là hai phiên độc lập.</p>
+            </article>
+            <article>
+              <span>sequence</span><strong>Ordered per session</strong>
+              <p>Giữ đúng thứ tự chuyển trạng thái.</p>
+            </article>
+            <article>
+              <span>received_at</span><strong>Server timestamp</strong>
+              <p>Không tuyệt đối tin timestamp từ browser.</p>
+            </article>
+          </div>
+        </div>
+        <aside class="speaker-note">
+          Giải thích vì sao dùng event: audit/debug, retry, timeline, khôi phục khi thiếu leave.
+          Session table là query projection, không phải full event sourcing.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="Server" data-title="Reliable ingestion">
+        <div class="slide-head">
+          <span class="kicker">05 / Câu 3</span>
+          <h2>Ingestion an toàn trước retry và lỗi mạng</h2>
+        </div>
+        <div class="pipeline">
+          <div class="pipe-node">
+            <span>01</span><b>Boundary validation</b><small>Zod / DTO</small>
+          </div>
+          <i>→</i>
+          <div class="pipe-node">
+            <span>02</span><b>DB transaction</b><small>event + projection</small>
+          </div>
+          <i>→</i>
+          <div class="pipe-node">
+            <span>03</span><b>Acknowledge</b><small>accepted / duplicate</small>
+          </div>
+          <i>→</i>
+          <div class="pipe-node">
+            <span>04</span><b>Publish change</b><small>SSE notification</small>
+          </div>
+        </div>
+        <div class="api-layout">
+          <div>
+            <p class="overline">REQUIRED API</p>
+            <code>POST /api/events</code><code>GET /api/sessions</code
+            ><code>GET /api/articles</code>
+          </div>
+          <div>
+            <p class="overline">DATA MODEL</p>
+            <div class="db-badges">
+              <span>Installation</span><span>Article</span><span>ReadingEvent</span
+              ><span>ReadingSession</span><span>WebsiteAnalysis</span>
+            </div>
+          </div>
+          <div class="safety">
+            <strong>Failure isolation</strong>
+            <p>AI worker chạy bất đồng bộ. OpenAI lỗi không chặn event ingestion.</p>
+          </div>
+        </div>
+        <aside class="speaker-note">
+          Nêu unique constraints event_id và session_id+sequence. Transaction bảo đảm event row và
+          projection đồng thuận. AI không nằm trong transaction.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="Dashboard" data-title="Realtime analytics">
+        <div class="slide-head">
+          <span class="kicker">06 / Câu 4</span>
+          <h2>Dashboard realtime nhưng vẫn nhất quán</h2>
+        </div>
+        <div class="dashboard-mock">
+          <div class="mock-nav">
+            <b>Reading Analytics</b><span>Overview</span><span>Sessions</span><span>Articles</span
+            ><span>Timeline</span>
+          </div>
+          <div class="mock-main">
+            <div class="mock-top"><span>All installations⌄</span><em>● connected</em></div>
+            <div class="metrics">
+              <article><small>Sessions</small><strong>20</strong></article>
+              <article><small>Articles</small><strong>16</strong></article>
+              <article><small>Active now</small><strong>1</strong></article>
+              <article><small>Active time</small><strong>12m 48s</strong></article>
+            </div>
+            <div class="chart">
+              <div style="--h: 82%"><i></i><span>vnexpress.net</span></div>
+              <div style="--h: 68%"><i></i><span>dantri.com.vn</span></div>
+              <div style="--h: 46%"><i></i><span>tuoitre.vn</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-row">
+          <span>Installation filter</span><span>Search + cursor pagination</span
+          ><span>Article detail + AI state</span><span>Event timeline</span>
+        </div>
+        <aside class="speaker-note">
+          Connected là kết nối Dashboard-Server qua SSE, không phải trạng thái extension. Chọn All
+          installations để tổng hợp Chrome + Edge; mỗi browser có installation_id riêng.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="AI" data-title="AI enrichment">
+        <div class="slide-head">
+          <span class="kicker">07 / AI value-add</span>
+          <h2>AI làm giàu nội dung, không nằm trên critical path</h2>
+        </div>
+        <div class="ai-layout">
+          <div class="article-input">
+            <span>ARTICLE</span>
+            <h3>Title + extracted content</h3>
+            <div class="text-lines"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="ai-core">
+            <div class="spark">✦</div>
+            <strong>Responses API</strong><small>Structured output</small
+            ><small>Server-side key</small>
+          </div>
+          <div class="ai-output">
+            <span>ENRICHMENT</span>
+            <div>
+              <small>Summary</small>
+              <p>3-5 câu, chỉ dựa trên nội dung bài báo.</p>
+            </div>
+            <div class="output-pair">
+              <p><small>Category</small><b>Technology</b></p>
+              <p><small>Confidence</small><b>0.91</b></p>
+            </div>
+          </div>
+        </div>
+        <div class="guardrails">
+          <span>✓ Async worker</span><span>✓ Strict schema</span><span>✓ Bounded retry</span
+          ><span>✓ AI_ENABLED=false</span><span>✓ No web search</span>
+        </div>
+        <aside class="speaker-note">
+          Nêu 8 category cố định. Prompt evidence boundary là title/content, không bật web search.
+          Có trạng thái pending/failed và retry hữu hạn.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="Website onboarding" data-title="Add a new website">
+        <div class="slide-head">
+          <span class="kicker">08 / Extensibility</span>
+          <h2>Thêm website mới theo hai con đường an toàn</h2>
+        </div>
+        <div class="split-path">
+          <article class="manual-path">
+            <div class="path-icon">⌨</div>
+            <span>PATH A</span>
+            <h3>Manual configuration</h3>
+            <p>Domain, sample URL, URL pattern và CSS selectors.</p>
+          </article>
+          <div class="or">OR</div>
+          <article class="ai-path">
+            <div class="path-icon">✦</div>
+            <span>PATH B</span>
+            <h3>Analyze with AI</h3>
+            <p>Sanitized structural snapshot → proposal, không sinh JavaScript.</p>
+          </article>
+        </div>
+        <div class="gate-flow">
+          <span>Host permission</span><i>→</i><span>Test 1-3 samples</span><i>→</i
+          ><span>Preview extraction</span><i>→</i><span>Confidence ≥ 0.75</span><i>→</i
+          ><strong>Save & Enable</strong>
+        </div>
+        <div class="warning-callout">
+          AI chỉ đề xuất. Người dùng luôn review, test, preview và bấm enable rõ ràng.
+        </div>
+        <aside class="speaker-note">
+          Ba site built-in: VnExpress, Dân Trí, Tuổi Trẻ. Site custom lưu chrome.storage.local.
+          Chrome và Edge không tự sync custom config vì không có authentication.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="Resilience" data-title="Seven real-world scenarios">
+        <div class="slide-head">
+          <span class="kicker">09 / Câu 5</span>
+          <h2>Bảy tình huống thực tế, bảy cơ chế xử lý</h2>
+        </div>
+        <div class="scenario-grid">
+          <article>
+            <span>01</span><b>Multiple tabs</b>
+            <p>Mỗi tab/document có session riêng.</p>
+          </article>
+          <article>
+            <span>02</span><b>Rapid switching</b>
+            <p>State transition chống duplicate signal.</p>
+          </article>
+          <article>
+            <span>03</span><b>Long idle</b>
+            <p>Inactive sau idle timeout.</p>
+          </article>
+          <article>
+            <span>04</span><b>Abrupt close</b>
+            <p>Server reconciliation → TIMED_OUT.</p>
+          </article>
+          <article>
+            <span>05</span><b>Duplicate event</b>
+            <p>event_id + DB uniqueness.</p>
+          </article>
+          <article>
+            <span>06</span><b>Offline</b>
+            <p>IndexedDB queue + backoff/jitter.</p>
+          </article>
+          <article>
+            <span>07</span><b>HTML changed</b>
+            <p>Extraction confidence + observable failure.</p>
+          </article>
+        </div>
+        <aside class="speaker-note">
+          Không cần demo cả bảy trường hợp. Trong video demo multi-tab/tab switch; nêu test evidence
+          cho abrupt close, duplicate và offline để tránh rủi ro.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="Engineering" data-title="Technical decisions">
+        <div class="slide-head">
+          <span class="kicker">10 / Decisions</span>
+          <h2>Các quyết định kỹ thuật quan trọng</h2>
+        </div>
+        <div class="decision-table">
+          <div>
+            <b>Append-only event + projection</b
+            ><span>Audit được, query nhanh; không over-engineer full event sourcing.</span>
+          </div>
+          <div>
+            <b>SSE + REST refetch</b
+            ><span>Realtime đơn giản cho local single-server, dữ liệu vẫn authoritative.</span>
+          </div>
+          <div>
+            <b>IndexedDB persist-before-send</b
+            ><span>Phù hợp vòng đời service worker Manifest V3.</span>
+          </div>
+          <div>
+            <b>Registry-driven extraction</b><span>Thêm site không sửa tracking core.</span>
+          </div>
+          <div>
+            <b>Server-only OpenAI provider</b
+            ><span>Giữ secret và failure isolation đúng boundary.</span>
+          </div>
+          <div>
+            <b>Module-local contracts</b
+            ><span>Giảm coupling; compatibility được giữ bằng docs và tests.</span>
+          </div>
+        </div>
+        <aside class="speaker-note">
+          Chọn 3 quyết định để nói sâu, không đọc toàn bộ: event+projection, SSE, IndexedDB. Nếu
+          được hỏi scale, nói SSE RxJS hiện phù hợp scope local single instance.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="Quality" data-title="Evidence and limitations">
+        <div class="slide-head">
+          <span class="kicker">11 / Delivery</span>
+          <h2>Chứng cứ bàn giao và giới hạn trung thực</h2>
+        </div>
+        <div class="evidence-layout">
+          <div class="score-card">
+            <strong>57</strong><span>mandatory tests passing</span>
+            <div class="score-meta">
+              <b>3 builds</b><b>Desktop + mobile smoke</b><b>Secret scan clean</b>
+            </div>
+          </div>
+          <div class="check-list">
+            <p>✓ Public source code + Vietnamese README</p>
+            <p>✓ Docker Compose local setup</p>
+            <p>✓ Architecture + API/event documentation</p>
+            <p>✓ Load-unpacked build + ZIP artifact</p>
+            <p>✓ Completed/unfinished features documented</p>
+          </div>
+          <div class="limits">
+            <h3>Current limitations</h3>
+            <p>Attention là heuristic, không chứng minh người dùng thực sự đọc.</p>
+            <p>Local single-server; không authentication/cloud/Web Store.</p>
+            <p>Live HTML và metadata website có thể thay đổi.</p>
+            <p>Không làm câu 8-9 theo phạm vi đã duyệt.</p>
+          </div>
+        </div>
+        <aside class="speaker-note">
+          Nói ngắn gọn về test và artifact. Đề cao tính trung thực: limitations đã ghi trong README,
+          không claim universal scraper hay perfect attention.
+        </aside>
+      </section>
+
+      <section class="slide demo-divider" data-chapter="LIVE DEMO" data-title="Live demo">
+        <div class="demo-badge">LIVE DEMO</div>
+        <h2>Từ lúc mở bài báo<br />đến insight trên Dashboard</h2>
+        <p>Chrome / Edge → Extension → Server → Realtime analytics → AI</p>
+        <div class="demo-hotkeys">
+          <span>Nhấn → để xem runbook</span><span>Nhấn F để fullscreen</span
+          ><span>Nhấn N để xem lời thoại</span>
+        </div>
+        <aside class="speaker-note">
+          Dừng slide ở đây, chuyển từ phần thuyết trình sang thao tác thật. Có thể mở sẵn Chrome,
+          Edge, Dashboard và Options để tránh chờ.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="LIVE DEMO" data-title="Demo runbook 1">
+        <div class="slide-head">
+          <span class="kicker live">DEMO / 01</span>
+          <h2>Tracking và realtime dashboard</h2>
+        </div>
+        <div class="runbook">
+          <div class="run-step">
+            <span>1</span>
+            <div>
+              <h3>Health check</h3>
+              <p>Mở Dashboard, xác nhận <b>connected</b> và chọn <b>All installations</b>.</p>
+            </div>
+            <small>15s</small>
+          </div>
+          <div class="run-step">
+            <span>2</span>
+            <div>
+              <h3>Open article</h3>
+              <p>Mở một bài trên VnExpress/Dân Trí/Tuổi Trẻ ở Chrome.</p>
+            </div>
+            <small>20s</small>
+          </div>
+          <div class="run-step">
+            <span>3</span>
+            <div>
+              <h3>Change attention</h3>
+              <p>Chuyển tab rồi quay lại để tạo INACTIVE → ACTIVE.</p>
+            </div>
+            <small>20s</small>
+          </div>
+          <div class="run-step">
+            <span>4</span>
+            <div>
+              <h3>Explain the result</h3>
+              <p>Mở Sessions/Timeline; chỉ event, active segment và duration.</p>
+            </div>
+            <small>35s</small>
+          </div>
+          <div class="run-step optional">
+            <span>+</span>
+            <div>
+              <h3>Chrome vs Edge</h3>
+              <p>Mở Edge để minh họa hai installation độc lập.</p>
+            </div>
+            <small>optional</small>
+          </div>
+        </div>
+        <aside class="speaker-note">
+          Không chờ quá lâu để duration tăng. Nhấn mạnh All installations là tổng hợp; mỗi
+          browser/profile có UUID cục bộ riêng.
+        </aside>
+      </section>
+
+      <section class="slide" data-chapter="LIVE DEMO" data-title="Demo runbook 2">
+        <div class="slide-head">
+          <span class="kicker live">DEMO / 02</span>
+          <h2>Article AI và thêm website mới</h2>
+        </div>
+        <div class="demo-columns">
+          <div>
+            <h3>Article enrichment</h3>
+            <ol>
+              <li>Mở Articles.</li>
+              <li>Chọn bài vừa đọc.</li>
+              <li>Chỉ summary 3-5 câu.</li>
+              <li>Chỉ category + confidence.</li>
+              <li>Nêu AI failure không chặn tracking.</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Website onboarding</h3>
+            <ol>
+              <li>Mở Manage websites.</li>
+              <li>Chọn Manual hoặc Analyze with AI.</li>
+              <li>Dùng một sample article URL.</li>
+              <li>Test và xem extraction preview.</li>
+              <li>Chỉ Save & Enable gate.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="fallback">
+          <b>Fallback nếu dịch vụ local có sự cố:</b> chạy <code>pnpm demo:seed</code>, refresh
+          Dashboard và dùng test evidence cho offline/idempotency.
+        </div>
+        <aside class="speaker-note">
+          Không nhập API key trên video. Không gửi snapshot nếu chưa tick consent. Nếu AI chậm, dùng
+          record đã enriched và giải thích worker async.
+        </aside>
+      </section>
+
+      <section class="slide closing" data-chapter="Kết thúc" data-title="Thank you">
+        <div class="eyebrow"><span class="dot"></span> END-TO-END · EXPLAINABLE · RESILIENT</div>
+        <h2>From browser signals<br />to trustworthy insights.</h2>
+        <p>DiiD News Tracker</p>
+        <div class="closing-grid">
+          <span>Questions 1-5</span><span>AI enrichment</span><span>AI website onboarding</span
+          ><span>57 tests</span>
+        </div>
+        <footer><span>Cảm ơn anh/chị đã theo dõi</span><span>Q&amp;A</span></footer>
+        <aside class="speaker-note">
+          Kết luận 10 giây: hệ thống giải quyết đủ câu 1-5, AI được tích hợp an toàn, có evidence và
+          limitations rõ ràng. Mời câu hỏi.
+        </aside>
+      </section>
+    </main>
+
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <div class="counter">
+      <span id="currentSlide">01</span><i></i><span id="totalSlides">16</span>
+    </div>
+    <nav class="nav-buttons" aria-label="Slide navigation">
+      <button id="previousButton" type="button" aria-label="Previous slide">←</button
+      ><button id="nextButton" type="button" aria-label="Next slide">→</button>
+    </nav>
+    <div class="notes-panel" id="notesPanel" aria-hidden="true">
+      <div><b>Speaker notes</b><button id="closeNotesButton" type="button">×</button></div>
+      <p id="notesText"></p>
+    </div>
+    <div class="overview" id="overview" aria-hidden="true">
+      <div class="overview-head">
+        <div>
+          <span>SLIDE MAP</span>
+          <h2>Chọn slide để trình bày</h2>
+        </div>
+        <button id="closeOverviewButton" type="button">×</button>
+      </div>
+      <div id="overviewGrid" class="overview-grid"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
