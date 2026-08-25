@@ -14,7 +14,7 @@ Deliver an end-to-end local system that collects, stores, and presents Chrome ne
 
 The full-stack assignment questions 1-5 are required. AI adds value through article summary/category enrichment and human-approved website-configuration proposals only.
 
-Approved implementation budget: 50 hours. This budget change does not by itself authorize features outside this contract; new AI capabilities still require explicit approval and a contract update.
+Approved implementation budget: 58 hours. The original assignment scope was completed in 50 hours; the user explicitly approved an additional 8-hour M11 maintenance milestone for UX, data presentation, and deterministic article-likelihood validation. This budget change does not authorize unrelated product features.
 
 ## 3. Acceptance contract
 
@@ -34,6 +34,9 @@ The system is accepted when all of the following are true:
 - AI failure never prevents event ingestion, storage, querying, or dashboard operation.
 - The project runs locally with Docker Compose and documented commands.
 - The extension can be loaded unpacked and built into a ZIP artifact without Web Store publication.
+- Dashboard session/article views expose the collected context needed to explain duration and event transitions, with usable filtering and pagination.
+- Extension popup links to the dashboard and website management; website onboarding presents a guided, accessible analyze/test/preview/save flow with actionable validation errors.
+- Custom website enablement requires both successful extraction and deterministic article-likelihood evidence; AI confidence alone is insufficient.
 
 ## 4. Authoritative domain semantics
 
@@ -144,6 +147,7 @@ API additions are allowed only when required by an accepted use case. Existing s
 - Persist proposal, model, prompt/config version, confidence, status, and error. Discard the sanitized snapshot after processing.
 - `chrome.storage.local` is authoritative for enabled website configuration; the server analysis record is diagnostic metadata only.
 - Low-confidence or failed extraction is never sent for article summary/category enrichment.
+- A deterministic article-likelihood gate evaluates safe structural signals such as article metadata and extracted content shape. Non-news/article-like pages remain disabled even when a broad selector returns text.
 
 ## 8. Realtime contract
 

@@ -13,10 +13,34 @@ export class SessionsController {
     @Query('status') status?: 'ACTIVE' | 'INACTIVE' | 'CLOSED' | 'TIMED_OUT',
     @Query('cursor') cursor?: string,
     @Query('limit') limitRaw?: string,
+    @Query('q') query?: string,
+    @Query('from') from?: string,
+    @Query('to') to?: string,
   ) {
     const limit = Math.min(Math.max(Number(limitRaw ?? 20) || 20, 1), 100);
     const rows = await this.prisma.readingSession.findMany({
-      where: { installationId, status },
+      where: {
+        installationId,
+        status,
+        ...(query
+          ? {
+              article: {
+                OR: [
+                  { title: { contains: query, mode: 'insensitive' as const } },
+                  { domain: { contains: query, mode: 'insensitive' as const } },
+                ],
+              },
+            }
+          : {}),
+        ...(from || to
+          ? {
+              startedAt: {
+                ...(from ? { gte: new Date(from) } : {}),
+                ...(to ? { lte: new Date(to) } : {}),
+              },
+            }
+          : {}),
+      },
       include: { article: true },
       orderBy: [{ startedAt: 'desc' }, { id: 'desc' }],
       ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),

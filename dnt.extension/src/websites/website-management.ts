@@ -46,6 +46,7 @@ export class WebsiteManagementService {
     const passed =
       previews.length > 0 &&
       previews.every((item) => item.wordCount > 0 && item.title.length > 0) &&
+      previews.every((item) => (item.articleLikelihood ?? 0) >= 0.5) &&
       confidence >= 0.75;
     return { ...draft, previews, confidence, status: passed ? 'READY_FOR_PREVIEW' : 'TEST_FAILED' };
   }

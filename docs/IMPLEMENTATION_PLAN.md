@@ -7,13 +7,13 @@ This file controls implementation order and progress. `PROJECT_CONTRACT.md` cont
 ## 2. Current execution state
 
 ```text
-Approved budget: 50 hours
-Current milestone: M10 - Packaging, Documentation, and Demo
-Current status: COMPLETED
-Next eligible milestone: none (final milestone)
+Approved budget: 58 hours
+Current milestone: M11 - UX and Data Presentation Upgrade
+Current status: AWAITING_REVIEW
+Next eligible milestone: none
 ```
 
-M10 was accepted by the user on 2026-08-24. All scheduled milestones are complete; no further milestone is authorized or pending.
+M11 implementation and exit-gate verification are complete. It is paused at the review gate and requires explicit user acceptance before being marked completed.
 
 ## 3. Mandatory state machine
 
@@ -33,7 +33,7 @@ Blocked work remains `IN_PROGRESS` with a documented blocker unless the user cha
 
 ## 4. Global execution rules
 
-1. Execute milestones in order M1 through M10.
+1. Execute milestones in order M1 through M11.
 2. At most one milestone is `IN_PROGRESS`.
 3. Do not create code for a later milestone, including speculative abstractions.
 4. Do not replace approved technologies or add infrastructure without explicit approval.
@@ -44,21 +44,22 @@ Blocked work remains `IN_PROGRESS` with a documented blocker unless the user cha
 9. A failing mandatory check blocks the exit gate; do not describe the milestone as complete.
 10. Do not automatically enter the next milestone after an exit gate passes.
 
-## 5. Milestone schedule (50 hours)
+## 5. Milestone schedule (58 hours)
 
-| ID  | Milestone                               | Timebox | Status    |
-| --- | --------------------------------------- | ------: | --------- |
-| M1  | Workspace Foundation                    |      4h | COMPLETED |
-| M2  | Server Event Core                       |      8h | COMPLETED |
-| M3  | Extension Tracking Core                 |      8h | COMPLETED |
-| M4  | Three Built-in Website Adapters         |      6h | COMPLETED |
-| M5  | Durable Delivery and Website Management |      5h | COMPLETED |
-| M6  | Dashboard and Realtime                  |      6h | COMPLETED |
-| M7  | Article AI Enrichment                   |      3h | COMPLETED |
-| M8  | AI-assisted Website Onboarding          |      4h | COMPLETED |
-| M9  | Hardening and End-to-end Verification   |      4h | COMPLETED |
-| M10 | Packaging, Documentation, and Demo      |      2h | COMPLETED |
-|     | **Total**                               | **50h** |           |
+| ID  | Milestone                               | Timebox | Status          |
+| --- | --------------------------------------- | ------: | --------------- |
+| M1  | Workspace Foundation                    |      4h | COMPLETED       |
+| M2  | Server Event Core                       |      8h | COMPLETED       |
+| M3  | Extension Tracking Core                 |      8h | COMPLETED       |
+| M4  | Three Built-in Website Adapters         |      6h | COMPLETED       |
+| M5  | Durable Delivery and Website Management |      5h | COMPLETED       |
+| M6  | Dashboard and Realtime                  |      6h | COMPLETED       |
+| M7  | Article AI Enrichment                   |      3h | COMPLETED       |
+| M8  | AI-assisted Website Onboarding          |      4h | COMPLETED       |
+| M9  | Hardening and End-to-end Verification   |      4h | COMPLETED       |
+| M10 | Packaging, Documentation, and Demo      |      2h | COMPLETED       |
+| M11 | UX and Data Presentation Upgrade        |      8h | AWAITING_REVIEW |
+|     | **Total**                               | **58h** |                 |
 
 ## M1 - Workspace Foundation (4h)
 
@@ -220,28 +221,49 @@ Blocked work remains `IN_PROGRESS` with a documented blocker unless the user cha
 - No secrets or private browsing data exist in artifacts.
 - Final acceptance contract is traced to evidence.
 
+## M11 - UX and Data Presentation Upgrade (8h)
+
+### Scope
+
+- Responsive dashboard with usable session/article details, search/status/date filters, cursor pagination, human-readable charts, and contextual event timeline.
+- Extension popup actions and accurate diagnostics.
+- Guided website onboarding with manual/AI steps, inline validation, loading states, actionable errors, visible disabled save gate, and safe edit/delete confirmation.
+- Deterministic article-likelihood validation in addition to extraction confidence.
+- Regression tests, browser smoke, documentation, artifact rebuild, and Gitflow delivery.
+
+### Exit gate
+
+- Collected fields needed to explain sessions, articles, duration, enrichment, and event transitions are visible or explicitly unavailable.
+- Pagination/filter controls work without breaking installation filtering or SSE refetch.
+- Website onboarding clearly communicates required input, AI proposal confidence, extraction confidence, and why enablement is blocked.
+- Non-article fixtures cannot be enabled solely because a selector returns more than 80 characters.
+- Popup offers dashboard/options navigation and reports queue/connection diagnostics accurately.
+- Full mandatory quality gate and browser smoke pass.
+
 ## 6. Decision log
 
-| Date       | Decision                                                      | Approval      |
-| ---------- | ------------------------------------------------------------- | ------------- |
-| 2026-08-24 | Full-stack questions 1-5; AI as value-add                     | User approved |
-| 2026-08-24 | NestJS + React/Vite + PostgreSQL/Prisma + Manifest V3         | User approved |
-| 2026-08-24 | SSE/RxJS realtime; no WebSocket/Redis                         | User approved |
-| 2026-08-24 | Module-local schemas; no shared contracts package             | User approved |
-| 2026-08-24 | Budget increased to 50 hours                                  | User approved |
-| 2026-08-24 | Manual and AI-assisted website onboarding with human approval | User approved |
+| Date       | Decision                                                                                              | Approval      |
+| ---------- | ----------------------------------------------------------------------------------------------------- | ------------- |
+| 2026-08-24 | Full-stack questions 1-5; AI as value-add                                                             | User approved |
+| 2026-08-24 | NestJS + React/Vite + PostgreSQL/Prisma + Manifest V3                                                 | User approved |
+| 2026-08-24 | SSE/RxJS realtime; no WebSocket/Redis                                                                 | User approved |
+| 2026-08-24 | Module-local schemas; no shared contracts package                                                     | User approved |
+| 2026-08-24 | Budget increased to 50 hours                                                                          | User approved |
+| 2026-08-24 | Manual and AI-assisted website onboarding with human approval                                         | User approved |
+| 2026-08-25 | Add M11 UX/data presentation/article-likelihood maintenance scope and increase total plan to 58 hours | User approved |
 
 ## 7. Progress log
 
-| Milestone | Started    | Review requested | Accepted   | Evidence                                                                                                          |
-| --------- | ---------- | ---------------- | ---------- | ----------------------------------------------------------------------------------------------------------------- |
-| M1        | 2026-08-24 | 2026-08-24       | 2026-08-24 | Frozen install; format, lint, typecheck, 3 tests, 3 builds; dev shells; PostgreSQL healthy                        |
-| M2        | 2026-08-24 | 2026-08-24       | 2026-08-24 | Migration applied; format/lint/typecheck/build; 5 tests; HTTP health and OpenAPI smoke                            |
-| M3        | 2026-08-24 | 2026-08-24       | 2026-08-24 | 11 extension tests; root 17 tests; format/lint/typecheck and all three builds pass                                |
-| M4        | 2026-08-24 | 2026-08-24       | 2026-08-24 | 3 fixtures and live smokes pass; 20 extension/26 root tests; all module checks/builds pass                        |
-| M5        | 2026-08-24 | 2026-08-24       | 2026-08-24 | IndexedDB restart/retry and website gates pass; 25 extension/31 root tests; all builds pass                       |
-| M6        | 2026-08-24 | 2026-08-24       | 2026-08-24 | SSE no-reload browser smoke; 37 tests pass, 3 live tests skipped; all checks/builds pass                          |
-| M7        | 2026-08-24 | 2026-08-24       | 2026-08-24 | Migration + REST smoke; 48 tests pass, 3 live skipped; all checks and builds pass                                 |
-| M8        | 2026-08-24 | 2026-08-24       | 2026-08-24 | Migration/API failure smoke; privacy/retry/gates tested; 53 tests pass, all builds pass                           |
-| M9        | 2026-08-24 | 2026-08-24       | 2026-08-24 | Seven scenarios + browser/API/DB smoke; 56 tests pass, 3 live skipped; all builds pass                            |
-| M10       | 2026-08-24 | 2026-08-24       | 2026-08-24 | Frozen install, migrations, 56 tests and builds pass; ZIP/privacy audit, demo seed, README, traceability complete |
+| Milestone | Started    | Review requested | Accepted   | Evidence                                                                                                              |
+| --------- | ---------- | ---------------- | ---------- | --------------------------------------------------------------------------------------------------------------------- |
+| M1        | 2026-08-24 | 2026-08-24       | 2026-08-24 | Frozen install; format, lint, typecheck, 3 tests, 3 builds; dev shells; PostgreSQL healthy                            |
+| M2        | 2026-08-24 | 2026-08-24       | 2026-08-24 | Migration applied; format/lint/typecheck/build; 5 tests; HTTP health and OpenAPI smoke                                |
+| M3        | 2026-08-24 | 2026-08-24       | 2026-08-24 | 11 extension tests; root 17 tests; format/lint/typecheck and all three builds pass                                    |
+| M4        | 2026-08-24 | 2026-08-24       | 2026-08-24 | 3 fixtures and live smokes pass; 20 extension/26 root tests; all module checks/builds pass                            |
+| M5        | 2026-08-24 | 2026-08-24       | 2026-08-24 | IndexedDB restart/retry and website gates pass; 25 extension/31 root tests; all builds pass                           |
+| M6        | 2026-08-24 | 2026-08-24       | 2026-08-24 | SSE no-reload browser smoke; 37 tests pass, 3 live tests skipped; all checks/builds pass                              |
+| M7        | 2026-08-24 | 2026-08-24       | 2026-08-24 | Migration + REST smoke; 48 tests pass, 3 live skipped; all checks and builds pass                                     |
+| M8        | 2026-08-24 | 2026-08-24       | 2026-08-24 | Migration/API failure smoke; privacy/retry/gates tested; 53 tests pass, all builds pass                               |
+| M9        | 2026-08-24 | 2026-08-24       | 2026-08-24 | Seven scenarios + browser/API/DB smoke; 56 tests pass, 3 live skipped; all builds pass                                |
+| M10       | 2026-08-24 | 2026-08-24       | 2026-08-24 | Frozen install, migrations, 56 tests and builds pass; ZIP/privacy audit, demo seed, README, traceability complete     |
+| M11       | 2026-08-25 | 2026-08-25       | -          | 57 tests and all checks/builds pass; desktop/mobile browser smoke, article-likelihood regression and UX docs complete |
