@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ReadingEventType {
+  PAGE_ENTER
+  PAGE_ACTIVE
+  PAGE_INACTIVE
+  PAGE_LEAVE
+}
+
+enum ReadingSessionStatus {
+  ACTIVE
+  INACTIVE
+  CLOSED
+  TIMED_OUT
+}
+
+enum EnrichmentStatus {
+  DISABLED
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum WebsiteAnalysisStatus {
+  COMPLETED
+  FAILED
+}
+
+model Installation {
+  id               String           @id @db.Uuid
+  extensionVersion String?
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastSeenAt       DateTime         @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  sessions         ReadingSession[]
+  events           ReadingEvent[]
+  @@map("installations")
+}
+
+model Article {
+  id           String           @id @default(uuid()) @db.Uuid
+  canonicalUrl String           @unique @map("canonical_url") @db.Text
+  domain       String           @db.Text
+  title        String           @db.Text
+  content      String?          @db.Text
+  contentHash  String?          @map("content_hash") @db.Text
+  wordCount    Int?             @map("word_count")
+  enrichmentStatus EnrichmentStatus @default(DISABLED) @map("enrichment_status")
+  enrichmentSummary String? @map("enrichment_summary") @db.Text
+  enrichmentCategory String? @map("enrichment_category") @db.Text
+  enrichmentConfidence Float? @map("enrichment_confidence")
+  enrichmentAttempts Int @default(0) @map("enrichment_attempts")
+  enrichmentError String? @map("enrichment_error") @db.Text
+  enrichmentNextAttemptAt DateTime? @map("enrichment_next_attempt_at") @db.Timestamptz(3)
+  enrichedAt DateTime? @map("enriched_at") @db.Timestamptz(3)
+  firstSeenAt  DateTime         @default(now()) @map("first_seen_at") @db.Timestamptz(3)
+  lastSeenAt   DateTime         @updatedAt @map("last_seen_at") @db.Timestamptz(3)
+  sessions     ReadingSession[]
+  events       ReadingEvent[]
+  @@index([domain, firstSeenAt(sort: Desc)])
+  @@index([enrichmentStatus, enrichmentNextAttemptAt])
+  @@map("articles")
+}
+
+model ReadingSession {
+  id               String               @id @db.Uuid
+  installationId   String               @map("installation_id") @db.Uuid
+  articleId        String               @map("article_id") @db.Uuid
+  tabId            Int                  @map("tab_id")
+  windowId         Int?                 @map("window_id")
+  startedAt        DateTime             @map("started_at") @db.Timestamptz(3)
+  lastActivityAt   DateTime             @map("last_activity_at") @db.Timestamptz(3)
+  endedAt          DateTime?            @map("ended_at") @db.Timestamptz(3)
+  activeStartedAt  DateTime?            @map("active_started_at") @db.Timestamptz(3)
+  activeDurationMs BigInt               @default(0) @map("active_duration_ms")
+  status           ReadingSessionStatus @default(INACTIVE)
+  closeReason      String?              @map("close_reason") @db.Text
+  lastSequence     Int                  @default(-1) @map("last_sequence")
+  createdAt        DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime             @updatedAt @map("updated_at") @db.Timestamptz(3)
+  installation     Installation         @relation(fields: [installationId], references: [id], onDelete: Cascade)
+  article          Article              @relation(fields: [articleId], references: [id], onDelete: Restrict)
+  events           ReadingEvent[]
+  @@index([installationId, startedAt(sort: Desc)])
+  @@index([articleId])
+  @@index([status, lastActivityAt])
+  @@map("reading_sessions")
+}
+
+model ReadingEvent {
+  id              BigInt           @id @default(autoincrement())
+  eventId         String           @unique @map("event_id") @db.Uuid
+  sessionId       String           @map("session_id") @db.Uuid
+  installationId  String           @map("installation_id") @db.Uuid
+  articleId       String           @map("article_id") @db.Uuid
+  eventType       ReadingEventType @map("event_type")
+  sequence        Int
+  occurredAt      DateTime         @map("occurred_at") @db.Timestamptz(3)
+  receivedAt      DateTime         @default(now()) @map("received_at") @db.Timestamptz(3)
+  pageVisible     Boolean          @map("page_visible")
+  windowFocused   Boolean          @map("window_focused")
+  idleForMs       Int?             @map("idle_for_ms")
+  interactionType String?          @map("interaction_type") @db.Text
+  metadata        Json?
+  session         ReadingSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  installation    Installation    @relation(fields: [installationId], references: [id], onDelete: Cascade)
+  article         Article         @relation(fields: [articleId], references: [id], onDelete: Restrict)
+  @@unique([sessionId, sequence])
+  @@index([installationId, receivedAt(sort: Desc)])
+  @@index([articleId])
+  @@map("reading_events")
+}
+
+model WebsiteAnalysis {
+  id            String                @id @default(uuid()) @db.Uuid
+  domain        String                @db.Text
+  sampleUrls    String[]              @map("sample_urls")
+  status        WebsiteAnalysisStatus
+  proposal      Json?
+  model         String?               @db.Text
+  promptVersion String                @map("prompt_version") @db.Text
+  confidence    Float?
+  attempts      Int                   @default(0)
+  error         String?               @db.Text
+  createdAt     DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+  completedAt   DateTime?             @map("completed_at") @db.Timestamptz(3)
+
+  @@index([domain, createdAt(sort: Desc)])
+  @@map("website_analyses")
+}
