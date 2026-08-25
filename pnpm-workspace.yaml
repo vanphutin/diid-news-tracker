@@ -1,0 +1,8 @@
+packages:
+  - dnt.server
+  - dnt.client
+  - dnt.extension
+allowBuilds:
+  '@prisma/engines': set this to true or false
+  '@scarf/scarf': set this to true or false
+  prisma: set this to true or false
