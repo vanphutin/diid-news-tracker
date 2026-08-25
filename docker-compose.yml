@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-diid_news_tracker}
+      POSTGRES_USER: ${POSTGRES_USER:-diid}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-diid_local_password}
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    healthcheck:
+      test:
+        ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-diid} -d ${POSTGRES_DB:-diid_news_tracker}']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - diid_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  diid_postgres_data:
